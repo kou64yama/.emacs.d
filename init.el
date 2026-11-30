@@ -540,6 +540,24 @@ Terminal frames keep the font configured in the terminal emulator."
   :after treemacs
   :demand t
   :config
+  ;; Replace directory chevrons with one space to align icons with files.
+  (let ((theme (treemacs--find-theme "nerd-icons")))
+    (dolist (icons (list (treemacs-theme->gui-icons theme)
+                         (treemacs-theme->tui-icons theme)))
+      (maphash
+       (lambda (key icon)
+         (when (and (string-match-p "\\`\\(?:dir\\|.*\\)-\\(?:open\\|closed\\)\\'"
+                                    (if (symbolp key) (symbol-name key) key))
+                    (not (memq key '(root-open root-closed))))
+           (let* ((display (get-text-property 0 'display icon))
+                  (text (if (stringp display) display icon)))
+             (when (and (> (length text) 1) (eq (aref text 1) ?\t))
+               (let ((replacement (concat " " (substring text 1))))
+                 (puthash key (if (stringp display)
+                                  (propertize " " 'display replacement)
+                                replacement)
+                          icons))))))
+       icons)))
   (treemacs-nerd-icons-config))
 
 (use-package treemacs-icons-dired
