@@ -7,6 +7,8 @@
 ;;   `custom.el` is managed by Emacs Customize.
 ;; - Group package settings in `use-package` declarations (with `:ensure nil`
 ;;   for built-in packages), keeping each package's options with its package.
+;; - Use `:after` to order loading when appropriate; it does not load its
+;;   dependencies, so arrange their loading separately when required.
 ;; - `use-package` declaration order: conditions and loading, :preface,
 ;;   :commands, :mode, :bind, :hook, :custom, :init, then :config.
 ;; - Prefer `:custom` for customizable variables; reserve `:init`/`:config`
@@ -253,10 +255,28 @@ Terminal frames keep the font configured in the terminal emulator."
 (use-package catppuccin-theme
   :after my-os-appearance
   :preface
+  (defface my-tab-line-group-face
+    '((t :inherit region))
+    "Face for the tab that opens the buffer group list."
+    :group 'tab-line)
+
+  (defface my-tab-line-group-hover-face
+    '((t :inherit my-tab-line-group-face))
+    "Face for the group tab under the mouse."
+    :group 'tab-line)
+
   (defun my-catppuccin-apply-appearance (appearance)
     "Apply the Catppuccin flavor matching APPEARANCE."
     (setq catppuccin-flavor (if (eq appearance 'light) 'latte 'mocha))
-    (catppuccin-reload))
+    (catppuccin-reload)
+    (set-face-attribute 'my-tab-line-group-face nil
+                        :background (catppuccin-color 'blue)
+                        :foreground (catppuccin-color 'base))
+    (set-face-attribute 'my-tab-line-group-hover-face nil
+                        :background (if (eq appearance 'light)
+                                        (catppuccin-darken (catppuccin-color 'blue) 10)
+                                      (catppuccin-lighten (catppuccin-color 'blue) 10))
+                        :foreground (catppuccin-color 'base)))
   :config
   (load-theme 'catppuccin t)
   (my-catppuccin-apply-appearance (my-os-appearance-current))
@@ -355,22 +375,91 @@ Terminal frames keep the font configured in the terminal emulator."
   (add-to-list 'completion-at-point-functions #'cape-file)
   (add-to-list 'completion-at-point-functions #'cape-dabbrev))
 
-(use-package centaur-tabs
+(use-package project
+  :ensure nil
+  :demand t)
+
+(use-package nerd-icons
+  :demand t)
+
+(use-package tab-line
+  :ensure nil
+  :after (project nerd-icons)
   :demand t
-  :bind (("C-x <left>" . centaur-tabs-backward)
-         ("C-x <right>" . centaur-tabs-forward))
-  :hook (treemacs-mode . centaur-tabs-local-mode)
+  :preface
+  (defun my-tab-line-group (buffer)
+  "Return the tab group for BUFFER."
+  (with-current-buffer buffer
+    (let ((project (and (not (file-remote-p default-directory))
+                        (project-current nil))))
+      (cond (project (project-name project))
+            ((derived-mode-p 'magit-mode) "Magit")
+            ((derived-mode-p 'shell-mode) "Shell")
+            ((derived-mode-p 'eshell-mode) "EShell")
+            ((derived-mode-p 'dired-mode) "Dired")
+            ((derived-mode-p 'org-mode 'org-agenda-mode 'diary-mode) "OrgMode")
+            ((derived-mode-p 'emacs-lisp-mode) "Elisp")
+            ((string-prefix-p "*" (buffer-name)) "Emacs")
+            (t "Other")))))
+
+  (defun my-tab-line-name (buffer &optional _buffers)
+  "Return a tab label for BUFFER with its icon."
+  (with-current-buffer buffer
+    (concat (when buffer-file-name
+              (concat (nerd-icons-icon-for-file (file-name-nondirectory buffer-file-name)) " "))
+            (buffer-name))))
+
+  (defun my-tab-line-tabs ()
+    "Return grouped tabs that select the most recent buffer in a group."
+    (let ((choosing-group (window-parameter nil 'tab-line-groups))
+          (tabs (tab-line-tabs-buffer-groups)))
+      (when choosing-group
+        (dolist (tab tabs)
+          (let ((group (alist-get 'name tab))
+                (select (alist-get 'select tab)))
+            (setf (alist-get 'select tab)
+                  (lambda ()
+                    (let* ((buffers (funcall tab-line-tabs-buffer-list-function))
+                           (recent (cons (window-buffer)
+                                         (mapcar #'car (window-prev-buffers))))
+                           (buffer (seq-find
+                                    (lambda (candidate)
+                                      (and (memq candidate buffers)
+                                           (equal group (my-tab-line-group candidate))))
+                                    (append recent buffers))))
+                      (funcall select)
+                      (when buffer
+                        (switch-to-buffer buffer))))))))
+      tabs))
+
+  (defun my-tab-line-format (tab tabs)
+    "Format TAB among TABS with padding and preserve its icon font."
+    (let* ((label (if (bufferp tab)
+                      (my-tab-line-name tab tabs)
+                    (cdr (assq 'name tab))))
+           (icon-face (and label (get-text-property 0 'face label)))
+           (formatted (tab-line-tab-name-format-default tab tabs)))
+      (when (and icon-face (string-match (regexp-quote (substring label 0 1)) formatted))
+        (add-face-text-property (match-beginning 0) (match-end 0)
+                                icon-face nil formatted))
+      (when (and (not (bufferp tab)) (assq 'group-tab tab))
+        (add-face-text-property 0 (length formatted) 'my-tab-line-group-face nil formatted)
+        (put-text-property 0 (length formatted) 'mouse-face
+                           'my-tab-line-group-hover-face formatted))
+      (let ((padding (apply #'propertize " "
+                            (text-properties-at (if icon-face 1 0) formatted))))
+        (concat padding formatted padding))))
+
+  :bind (("C-x <left>" . tab-line-switch-to-prev-tab)
+         ("C-x <right>" . tab-line-switch-to-next-tab))
+  :hook (treemacs-mode . (lambda () (tab-line-mode -1)))
   :custom
-  (centaur-tabs-style "bar")
-  (centaur-tabs-set-bar 'over)
-  (centaur-tabs-set-icons t)
-  (centaur-tabs-icon-type 'nerd-icons)
-  (centaur-tabs-gray-out-icons 'buffer)
-  (centaur-tabs-set-modified-marker t)
-  (centaur-tabs-cycle-scope 'tabs)
+  (tab-line-tabs-function #'my-tab-line-tabs)
+  (tab-line-tabs-buffer-group-function #'my-tab-line-group)
+  (tab-line-tab-name-function #'my-tab-line-name)
+  (tab-line-tab-name-format-function #'my-tab-line-format)
   :config
-  (centaur-tabs-headline-match)
-  (centaur-tabs-mode 1))
+  (global-tab-line-mode 1))
 
 ;;; Version control
 

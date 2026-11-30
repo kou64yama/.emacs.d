@@ -60,7 +60,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Completion Backends**: [Cape](https://github.com/minad/cape) adds file paths and dabbrev buffer words to Corfu.
 - **Completion Icons**: [nerd-icons-completion](https://github.com/rainstormstudio/nerd-icons-completion) renders Nerd Font file-type icons next to candidates in the minibuffer (Vertico + Marginalia).
 - **Key Discovery**: which-key shows hints for partial key sequences (built into Emacs).
-- **Tabs**: [centaur-tabs](https://github.com/ema2159/centaur-tabs) provides VSCode-style buffer tabs with `nerd-icons` file icons, unsaved-change markers, and automatic buffer grouping.
+- **Tabs**: Built-in `tab-line` provides buffer tabs with `nerd-icons` file icons, unsaved-change markers, and automatic buffer grouping. Selecting a group returns to its most recently displayed buffer in the current window.
 
 ### Editing
 - **Region Expansion**: [expand-region](https://github.com/magnars/expand-region.el) semantically expands selections (`C-=`).
@@ -134,7 +134,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 | | `N` (in Magit) | `forge-pull` (fetch forge issues & PRs) |
 | | `s` / `u` / `c c` | Stage / Unstage / Commit in Magit |
 | **Web & Docs** | `C-c C-x C-m` | `markdown-toggle-markup-hiding` |
-| **Tabs** | `C-x <left>` / `C-x <right>` | `centaur-tabs-backward` / `centaur-tabs-forward` |
+| **Tabs** | `C-x <left>` / `C-x <right>` | `tab-line-switch-to-prev-tab` / `tab-line-switch-to-next-tab` |
 | **Tools** | `M-x eglot` | Start Language Server Protocol client |
 | | `C-x t t` | Toggle the Treemacs project tree |
 | | `C-x m` | Open a Ghostel terminal |

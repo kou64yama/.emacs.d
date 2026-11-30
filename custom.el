@@ -8,7 +8,7 @@
  '(org-src-content-indentation 0 nil nil "Customized with use-package org")
  '(package-selected-packages
    '(age agent-shell alert all-the-icons all-the-icons-nerd-fonts
-	 auto-dark cape catppuccin-theme centaur-tabs consult corfu
+	 auto-dark cape catppuccin-theme consult corfu
 	 corfu-terminal dashboard diff-hl doom-modeline drag-stuff
 	 embark embark-consult exec-path-from-shell expand-region
 	 flymake-popon forge ghostel japanese-holidays kkp magit
