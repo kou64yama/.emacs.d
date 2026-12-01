@@ -26,6 +26,7 @@
 /places
 /places.eld
 /projects.eld
+/org-roam.db*
 /recentf*
 /transient/
 /tabsession.el

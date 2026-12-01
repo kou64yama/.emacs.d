@@ -754,6 +754,18 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
 (use-package org-ai
   :hook (org-mode . org-ai-mode))
 
+(use-package org-roam
+  :bind (("C-c n f" . org-roam-node-find)
+         ("C-c n i" . org-roam-node-insert)
+         ("C-c n l" . org-roam-buffer-toggle)
+         ("C-c n g" . org-roam-graph)
+         ("C-c n c" . org-roam-capture)
+         ("C-c n j" . org-roam-dailies-capture-today))
+  :init
+  (make-directory (expand-file-name "~/org-roam/") t)
+  :config
+  (org-roam-db-autosync-mode 1))
+
 (use-package org-num
   :ensure nil
   :hook (org-mode . org-num-mode))
