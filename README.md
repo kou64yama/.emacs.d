@@ -72,6 +72,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Capture & Agenda**: Built-in Org with `C-c c` for capture (task/note into `~/org/inbox.org`) and `C-c a` for the agenda. All `.org` files under `~/org` are used automatically.
 - **Modern Styling**: [org-modern](https://github.com/minad/org-modern) renders bullets, tags, TODO keywords, and folded headings with cleaner glyphs, including in the agenda.
 - **Markup Reveal**: [org-appear](https://github.com/awth13/org-appear) shows emphasis markers only while the cursor is on the text, so documents stay visually clean.
+- **AI in Org**: [org-ai](https://github.com/rksm/org-ai) enables AI conversations inside Org files.
 - **Editing Comforts**: Content folding, native syntax highlighting for source blocks, fast TODO selection, and done-time logging into the `LOGBOOK` drawer.
 - **Japanese Holidays**: [japanese-holidays](https://github.com/emacs-jp/japanese-holidays) marks holidays in `M-x calendar` and includes them in the Org agenda via the diary.
 
@@ -144,6 +145,9 @@ Install and authenticate an agent separately (see [agent-shell installation](htt
 
 ### Org Files
 Org data lives outside this repository in `~/org/`. The directory is scanned automatically for agenda files, and the first capture creates `~/org/inbox.org` with `Tasks` and `Notes` sections. Back up `~/org` separately if needed.
+
+### Org AI
+Add credentials for each service to the existing encrypted `~/.authinfo.age` file in Emacs: `machine api.openai.com login org-ai password YOUR_OPENAI_API_KEY` for OpenAI, or `machine generativelanguage.googleapis.com login org-ai password YOUR_GEMINI_API_KEY` for Gemini. Open an Org file, write a `#+begin_ai` / `#+end_ai` block containing a prompt, and press `C-c C-c` inside the block. Set `:service` and `:model` on the opening line to select a service and model for that block; otherwise org-ai uses its defaults. API access and model availability are required, and usage may incur charges. See the [org-ai documentation](https://github.com/rksm/org-ai) for details.
 
 ### Japanese Holidays
 Japanese national holidays are calculated locally by `japanese-holidays` and replace the default `calendar-holidays`, so unrelated holidays such as Thanksgiving are not shown. They are highlighted in `M-x calendar` and appear as `Diary:` entries in the Org agenda (`org-agenda-include-diary`), including month view.

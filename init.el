@@ -703,6 +703,9 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   (org-log-done 'time)
   (org-log-into-drawer t))
 
+(use-package org-ai
+  :hook (org-mode . org-ai-mode))
+
 (use-package org-appear
   :hook (org-mode . org-appear-mode)
   :custom
