@@ -75,8 +75,9 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Markup Reveal**: [org-appear](https://github.com/awth13/org-appear) shows emphasis markers only while the cursor is on the text, so documents stay visually clean.
 - **AI in Org**: [org-ai](https://github.com/rksm/org-ai) enables AI conversations inside Org files.
 - **Editing Comforts**: Content folding, native syntax highlighting for source blocks, fast TODO selection, and done-time logging into the `LOGBOOK` drawer.
-- **Code Blocks**: Org Babel evaluates Emacs Lisp, Python, shell, JavaScript, and Ruby source blocks with `C-c C-c`. On first use in a local project, Emacs asks whether to trust the project for future evaluations; other files still require confirmation. Trust also applies during export and is saved in Emacs history. External languages require their interpreters on `exec-path` (Python 3, a shell, Node.js, and Ruby respectively).
+- **Code Blocks**: Org Babel evaluates Emacs Lisp, Python, shell, JavaScript, and Ruby source blocks with `C-c C-c`. On first use in a local project, Emacs asks whether to trust the project for future evaluations; other files still require confirmation. Trust also applies during export and is saved in Emacs history. External languages require uv, a shell, Bun, and Ruby respectively on `exec-path`. Python blocks without a session run via `uv run -`; session blocks use Org's default Python interpreter.
 - **Revoke Code Block Trust**: Run `M-x my-org-babel-forget-trusted-project` and select a project to require confirmation again.
+- **Ruby Dependencies**: Ruby blocks can declare gems with `require "bundler/inline"` and a `gemfile` block. Bundler must be available for the selected Ruby; missing gems may be installed when the block runs.
 - **Japanese Holidays**: [japanese-holidays](https://github.com/emacs-jp/japanese-holidays) marks holidays in `M-x calendar` and includes them in the Org agenda via the diary.
 
 ### Git & Version Control
@@ -148,6 +149,55 @@ Install and authenticate an agent separately (see [agent-shell installation](htt
 
 ### Org Files
 Org data lives outside this repository in `~/org/`. The directory is scanned automatically for agenda files, and the first capture creates `~/org/inbox.org` with `Tasks` and `Notes` sections. Back up `~/org` separately if needed.
+
+### Org Babel Examples
+Paste a block into an Org file and press `C-c C-c` inside it. The output is inserted below the block. These examples declare their dependencies inline; the first run may download them.
+
+JavaScript uses Bun and axios to construct a URL with encoded query parameters without making a network request:
+
+```org
+#+begin_src js :results output
+  import axios from "axios@1.7.9";
+
+  const url = axios.getUri({
+    url: "https://example.com/search",
+    params: { q: "org babel", page: 1 },
+  });
+  console.log(url);
+#+end_src
+```
+
+Python uses uv and httpx to construct a URL with encoded query parameters without making a network request:
+
+```org
+#+begin_src python :results output
+  # /// script
+  # dependencies = ["httpx==0.28.1"]
+  # ///
+  import httpx
+
+  request = httpx.Request("GET", "https://example.com/search", params={"q": "org babel", "page": 1})
+  print(request.url)
+#+end_src
+```
+
+Ruby uses Bundler Inline and HTTParty to construct a URL with encoded query parameters without making a network request:
+
+```org
+#+begin_src ruby :results output
+  require "bundler/inline"
+
+  gemfile do
+    source "https://rubygems.org"
+    gem "httparty", "0.23.2"
+  end
+
+  request = HTTParty::Request.new(Net::HTTP::Get, "https://example.com/search", query: { q: "org babel", page: 1 })
+  puts request.uri
+#+end_src
+```
+
+Bundler Inline requires Bundler and a Ruby version compatible with the declared gems; for example, `httparty` 0.23.2 requires Ruby 2.7 or later. Inline version constraints do not lock every transitive dependency.
 
 ### Org AI
 Add credentials for each service to the existing encrypted `~/.authinfo.age` file in Emacs: `machine api.openai.com login org-ai password YOUR_OPENAI_API_KEY` for OpenAI, or `machine generativelanguage.googleapis.com login org-ai password YOUR_GEMINI_API_KEY` for Gemini. Open an Org file, write a `#+begin_ai` / `#+end_ai` block containing a prompt, and press `C-c C-c` inside the block. Set `:service` and `:model` on the opening line to select a service and model for that block; otherwise org-ai uses its defaults. API access and model availability are required, and usage may incur charges. See the [org-ai documentation](https://github.com/rksm/org-ai) for details.

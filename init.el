@@ -741,6 +741,16 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
                                  (ruby . t)
                                  (shell . t))))
 
+(use-package ob-js
+  :ensure nil
+  :custom
+  (org-babel-js-cmd "bun"))
+
+(use-package ob-python
+  :ensure nil
+  :custom
+  (org-babel-python-command-nonsession "uv run -"))
+
 (use-package org-ai
   :hook (org-mode . org-ai-mode))
 
