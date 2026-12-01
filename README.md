@@ -29,9 +29,7 @@ A personal, modern Emacs configuration featuring Catppuccin themes, lightweight 
    Keep a secure backup of the identity: it is an unencrypted private key and anyone who can read it can decrypt the stores. Do not overwrite an existing identity. If migrating from an earlier configuration, move the existing `identity.txt` and `recipients.txt` from the Emacs configuration directory's `age/` subdirectory to `~/.config/age/` instead of generating a new key.
 4. Start Emacs. `use-package` will download and compile missing packages automatically.
 
-To migrate existing authentication, open `~/.authinfo.gpg` in Emacs, copy its contents into `~/.authinfo.age`, and save. This preserves Forge entries as well as the Google client credentials. Disable auto-save and backups for the plaintext buffer while copying. Keep the original until the new file and Forge access have been verified. If migrating from an earlier version of this configuration, move `~/.emacs.d/authinfo.age` to `~/.authinfo.age` instead. The configured `auth-sources` uses only the age file; other auth sources must be migrated too.
-
-If an old `oauth2-auto.plist` exists but `oauth2-auto.age` does not, move the old file aside and authorize Google again. Verify synchronization before removing the old file.
+To migrate existing authentication, open `~/.authinfo.gpg` in Emacs, copy its contents into `~/.authinfo.age`, and save. This preserves Forge entries. Disable auto-save and backups for the plaintext buffer while copying. Keep the original until the new file and Forge access have been verified. If migrating from an earlier version of this configuration, move `~/.emacs.d/authinfo.age` to `~/.authinfo.age` instead. The configured `auth-sources` uses only the age file; other auth sources must be migrated too.
 
 If package installation fails, run `M-x package-refresh-contents` and restart Emacs.
 
@@ -75,7 +73,6 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Modern Styling**: [org-modern](https://github.com/minad/org-modern) renders bullets, tags, TODO keywords, and folded headings with cleaner glyphs, including in the agenda.
 - **Markup Reveal**: [org-appear](https://github.com/awth13/org-appear) shows emphasis markers only while the cursor is on the text, so documents stay visually clean.
 - **Editing Comforts**: Indented startup view, content folding, native syntax highlighting for source blocks, fast TODO selection, and done-time logging into the `LOGBOOK` drawer.
-- **Google Calendar**: [org-gcal](https://github.com/kidd/org-gcal.el) synchronizes the primary calendar bidirectionally with `~/org/gcal.org`; OAuth credentials are read lazily from the age-encrypted auth source (manual sync only, no timer).
 - **Japanese Holidays**: [japanese-holidays](https://github.com/emacs-jp/japanese-holidays) marks holidays in `M-x calendar` and includes them in the Org agenda via the diary.
 
 ### Git & Version Control
@@ -97,7 +94,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 
 ### System & Environment
 - **Startup Dashboard**: [dashboard](https://github.com/emacs-dashboard/dashboard) shows recent files, projects, bookmarks, and today's Org agenda at startup. Use `M-x dashboard-open` to revisit it, `g` to refresh, and `RET` to open an item.
-- **Notifications**: [alert](https://github.com/jwiegley/alert) uses macOS notifications on macOS and the minibuffer on other systems. `org-gcal` status notifications use the same setting.
+- **Notifications**: [alert](https://github.com/jwiegley/alert) uses macOS notifications on macOS and the minibuffer on other systems.
 - **Environment Variables**: [exec-path-from-shell](https://github.com/purcell/exec-path-from-shell) syncs shell `$PATH` and variables in graphical frames and daemon sessions.
 - **History & Revert**: Persistent minibuffer history (`savehist-mode`), recent files (`recentf-mode`), cursor position restoration (`save-place-mode`), and automatic buffer reload on external file changes (`global-auto-revert-mode`).
 - **Backups and Locks**: Backups and editing locks are kept in `backups/` and `locks/` under the configuration directory. Lock collision detection requires other Emacs instances editing the same files to use the same lock directory; it does not coordinate across different local directories or hosts.
@@ -123,11 +120,8 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 | | `C->` / `C-<` | `mc/mark-next-like-this` / `previous` |
 | | `C-c C-<` | `mc/mark-all-like-this` |
 | **Org** | `C-c a` | `org-agenda` (agenda for `~/org`) |
-| | `C-c c t` / `C-c c n` / `C-c c a` | `org-capture` (task / note / appointment) |
+| | `C-c c t` / `C-c c n` | `org-capture` (task / note) |
 | | `C-c c C` | Finish capture |
-| | `C-c g f` | Fetch Google Calendar events into `gcal.org` |
-| | `C-c g s` | Bidirectional Google Calendar / Org sync |
-| | `C-c g p` | Post the appointment at point to Google Calendar |
 | | `C-c l` | `org-store-link` (link to current location) |
 | | `C-c C-e` | Export dispatcher (in Org buffer) |
 | | `TAB` / `S-TAB` | Fold / unfold (in Org buffer) |
@@ -154,26 +148,6 @@ Org data lives outside this repository in `~/org/`. The directory is scanned aut
 ### Japanese Holidays
 Japanese national holidays are calculated locally by `japanese-holidays` and replace the default `calendar-holidays`, so unrelated holidays such as Thanksgiving are not shown. They are highlighted in `M-x calendar` and appear as `Diary:` entries in the Org agenda (`org-agenda-include-diary`), including month view.
 
-### Google Calendar (`org-gcal`)
-
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project, enable the **Google Calendar API**, configure the **OAuth consent screen** (External), and create an **OAuth client ID** of type **Desktop app**. Add your own Google account as a test user (or publish the app to avoid token expiry).
-2. Open `~/.authinfo.age` in Emacs (`C-x C-f`) and add the client ID and secret, then save to encrypt them with age:
-
-   ```
-   machine gcal-client-id password 1234567890-xxxxxxxx.apps.googleusercontent.com
-   machine gcal-client-secret password GOCSPX-xxxxxxxxxxxxxxxx
-   ```
-
-3. Run `C-c g f` in Emacs. A message in the minibuffer asks you to log in, and your **external browser** opens for the first OAuth authorization. Grant access to your calendar, approve the "unverified app" warning if the consent screen is in Testing mode, then wait for `Completed event fetching` in the minibuffer before opening the agenda.
-
-`org-gcal` stores fetched events in `~/org/gcal.org` (included in the agenda via the `~/org` scan). `C-c c a` captures a new appointment there with the required `:org-gcal:` drawer, and `C-c g p` sends the entry at point to Google; `C-c g s` runs a full bidirectional sync. Sync is manual only — nothing runs at startup or on a timer. Credentials are injected with `:before` advice on the upstream `org-gcal` commands, so `M-x org-gcal-sync` and automatic post/refile/delete hooks are covered too. `org-gcal` inserts events into a buffer without writing the file, so this configuration also saves `gcal.org` automatically after each update.
-
-> [!IMPORTANT]
-> OAuth tokens are kept in `~/.emacs.d/oauth2-auto.age` and sync tokens in `~/.emacs.d/persist/`. Both are excluded from Git. age.el uses temporary files for plaintext during encryption and decryption; it uses `/dev/shm` when available and the system temporary directory otherwise. The age private key is not passphrase-protected by this setup.
-> A consent screen left in **Testing** makes refresh tokens expire after **7 days**; publish the app (and accept the unverified-app warning) for personal use to avoid this.
-> `gcal.org` is managed by `org-gcal`. Do not hand-edit its `:ID:` / `:ETag:` properties, and keep personal notes in other files such as `inbox.org`.
-> If nothing happens after `C-c g f`, check the minibuffer first: Emacs may be waiting for browser authorization; the sync is asynchronous and `gcal.org` stays empty until it finishes. If the external browser cannot reach the localhost callback, set `oauth2-auto-manually-auth` to `t` and paste the authorization code from the redirect URL instead.
-
 ### Language Servers (`Eglot`)
 Install the language server for your language and ensure its executable is available on `exec-path`. Open a source file in its project and run `M-x eglot RET`. Use `M-.` to find definitions, `M-,` to return, `M-x completion-at-point` for completion, `M-x eglot-rename` to rename symbols, and `M-x eglot-code-actions` for code actions. To automate, add `eglot-ensure` to the major mode's hook. `eglot-autoshutdown` stops the server when its last buffer is closed, and `read-process-output-max` is raised to 1 MiB for LSP traffic.
 
@@ -184,4 +158,4 @@ Install the language server for your language and ensure its executable is avail
 - `lisp/my-os-appearance.el`: Local package for detecting OS appearance changes and calling registered functions.
 - `custom.el`: Settings managed by Emacs Customize (auto-loaded).
 - `LICENSE`: MIT License.
-- `elpa/`, `eln-cache/`, `backups/`, `markdown-preview/`, `oauth2-auto.plist`, `persist/`, `frame-size.el`: Installed packages, compiled cache, backups, generated Markdown previews, org-gcal OAuth/sync tokens, and the saved graphical frame size (excluded from Git).
+- `elpa/`, `eln-cache/`, `backups/`, `markdown-preview/`, `frame-size.el`: Installed packages, compiled cache, backups, generated Markdown previews, and the saved graphical frame size (excluded from Git).

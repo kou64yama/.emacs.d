@@ -13,7 +13,7 @@
 	 embark embark-consult exec-path-from-shell expand-region
 	 flymake-popon forge ghostel japanese-holidays kkp magit
 	 marginalia mixed-pitch multiple-cursors nerd-icons-completion
-	 olivetti orderless org-appear org-gcal org-modern
+	 olivetti orderless org-appear org-modern
 	 rainbow-delimiters tabspaces treemacs treemacs-icons-dired
 	 treemacs-magit treemacs-nerd-icons treemacs-tab-bar
 	 treesit-auto vertico)))
