@@ -706,6 +706,10 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
 (use-package org-ai
   :hook (org-mode . org-ai-mode))
 
+(use-package org-num
+  :ensure nil
+  :hook (org-mode . org-num-mode))
+
 (use-package org-appear
   :hook (org-mode . org-appear-mode)
   :custom
@@ -719,6 +723,8 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda))
   :custom
+  (org-modern-star 'replace)
+  (org-modern-replace-stars '(""))
   (org-modern-list '((43 . "◦") (45 . "•") (42 . "⁃"))))
 
 ;;;; Japanese holidays (calendar and Org agenda)
