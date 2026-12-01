@@ -6,7 +6,6 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(inhibit-startup-screen t)
- '(org-src-content-indentation 0 nil nil "Customized with use-package org")
  '(package-selected-packages
    '(age agent-shell alert all-the-icons all-the-icons-nerd-fonts
          auto-dark cape catppuccin-theme consult corfu corfu-terminal

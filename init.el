@@ -697,8 +697,6 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   ;; Editing
   (org-insert-heading-respect-content t)
   (org-src-fontify-natively t)
-  (org-src-preserve-indentation t)
-  (org-edit-src-content-indentation 0)
   (org-use-fast-todo-selection t)
   (org-log-done 'time)
   (org-log-into-drawer t))
