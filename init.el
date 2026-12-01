@@ -676,35 +676,27 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
 
 (use-package org
   :ensure nil
-  :preface
-  (defvar my-org-directory (expand-file-name "~/org/")
-    "Directory for Org files.")
   :bind (("C-c a" . org-agenda)
          ("C-c c" . org-capture)
          ("C-c l" . org-store-link))
   :hook ((org-mode . olivetti-mode)
          (org-mode . mixed-pitch-mode))
   :custom
-  (org-directory my-org-directory)
-  (org-default-notes-file (expand-file-name "inbox.org" my-org-directory))
-  (org-agenda-files (list my-org-directory))
+  (org-directory "~/org")
+  (org-default-notes-file "~/org/inbox.org")
+  (org-agenda-files '("~/org"))
   (org-capture-templates
    '(("t" "Task" entry (file+headline "inbox.org" "Tasks")
       "* TODO %?\n%a")
      ("n" "Note" entry (file+headline "inbox.org" "Notes")
       "* %?\n%U\n%a")))
   ;; Display
-  (org-startup-indented t)
   (org-startup-folded 'content)
   (org-hide-emphasis-markers t)
   (org-pretty-entities t)
-  (org-ellipsis " ▾")
   ;; Editing
-  (org-return-follows-link t)
-  (org-M-RET-may-split-line nil)
   (org-insert-heading-respect-content t)
   (org-src-fontify-natively t)
-  (org-src-tab-acts-natively t)
   (org-src-preserve-indentation t)
   (org-edit-src-content-indentation 0)
   (org-use-fast-todo-selection t)
@@ -717,14 +709,13 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   (org-appear-autoemphasis t)
   (org-appear-autosubmarkers t)
   (org-appear-autoentities t)
-  (org-appear-autolinks nil)
+  (org-appear-autolinks t)
   (org-appear-inside-latex t))
 
 (use-package org-modern
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda))
   :custom
-  (org-modern-star 'replace)
   (org-modern-list '((43 . "◦") (45 . "•") (42 . "⁃"))))
 
 ;;;; Japanese holidays (calendar and Org agenda)
