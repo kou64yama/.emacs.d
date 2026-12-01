@@ -75,6 +75,8 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Markup Reveal**: [org-appear](https://github.com/awth13/org-appear) shows emphasis markers only while the cursor is on the text, so documents stay visually clean.
 - **AI in Org**: [org-ai](https://github.com/rksm/org-ai) enables AI conversations inside Org files.
 - **Editing Comforts**: Content folding, native syntax highlighting for source blocks, fast TODO selection, and done-time logging into the `LOGBOOK` drawer.
+- **Code Blocks**: Org Babel evaluates Emacs Lisp, Python, shell, JavaScript, and Ruby source blocks with `C-c C-c`. On first use in a local project, Emacs asks whether to trust the project for future evaluations; other files still require confirmation. Trust also applies during export and is saved in Emacs history. External languages require their interpreters on `exec-path` (Python 3, a shell, Node.js, and Ruby respectively).
+- **Revoke Code Block Trust**: Run `M-x my-org-babel-forget-trusted-project` and select a project to require confirmation again.
 - **Japanese Holidays**: [japanese-holidays](https://github.com/emacs-jp/japanese-holidays) marks holidays in `M-x calendar` and includes them in the Org agenda via the diary.
 
 ### Git & Version Control

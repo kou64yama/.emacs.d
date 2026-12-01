@@ -59,6 +59,10 @@
   :config
   (exec-path-from-shell-initialize))
 
+(use-package mise
+  :if (executable-find "mise")
+  :hook (after-init . global-mise-mode))
+
 (use-package select
   :ensure nil
   :preface
@@ -109,7 +113,12 @@ _PUSH is ignored."
 
 (use-package savehist
   :ensure nil
-  :init (savehist-mode 1))
+  :demand t
+  :config
+  (defvar my-org-babel-trusted-projects nil
+    "Local project roots trusted for Org Babel evaluation.")
+  (add-to-list 'savehist-additional-variables 'my-org-babel-trusted-projects)
+  (savehist-mode 1))
 
 (use-package autorevert
   :ensure nil
@@ -676,6 +685,29 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
 
 (use-package org
   :ensure nil
+  :preface
+  (defun my-org-babel-confirm-evaluate (_language _body)
+    "Ask to trust local projects before allowing Babel evaluation."
+    (require 'project)
+    (let* ((file (buffer-file-name (or (buffer-base-buffer) (current-buffer))))
+           (project (and file (not (file-remote-p file))
+                         (project-current nil (file-name-directory file))))
+           (root (and project (file-name-as-directory
+                               (file-truename (project-root project))))))
+      (cond
+       ((not root) t)
+       ((member root my-org-babel-trusted-projects) nil)
+       ((yes-or-no-p (format "Trust project %s for Org Babel evaluation? " root))
+        (push root my-org-babel-trusted-projects)
+        (savehist-save)
+        nil)
+       (t t))))
+  (defun my-org-babel-forget-trusted-project (root)
+    "Remove ROOT from the projects trusted for Org Babel evaluation."
+    (interactive (list (completing-read "Forget trusted project: "
+                                        my-org-babel-trusted-projects nil t)))
+    (setq my-org-babel-trusted-projects (delete root my-org-babel-trusted-projects))
+    (savehist-save))
   :bind (("C-c a" . org-agenda)
          ("C-c c" . org-capture)
          ("C-c l" . org-store-link))
@@ -695,11 +727,19 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   (org-hide-emphasis-markers t)
   (org-pretty-entities t)
   ;; Editing
+  (org-confirm-babel-evaluate #'my-org-babel-confirm-evaluate)
   (org-insert-heading-respect-content t)
   (org-src-fontify-natively t)
   (org-use-fast-todo-selection t)
   (org-log-done 'time)
-  (org-log-into-drawer t))
+  (org-log-into-drawer t)
+  :config
+  (org-babel-do-load-languages 'org-babel-load-languages
+                               '((emacs-lisp . t)
+                                 (js . t)
+                                 (python . t)
+                                 (ruby . t)
+                                 (shell . t))))
 
 (use-package org-ai
   :hook (org-mode . org-ai-mode))
