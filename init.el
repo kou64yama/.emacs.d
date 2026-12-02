@@ -18,6 +18,9 @@
 
 ;;; Startup and package management
 
+(when (< emacs-major-version 31)
+  (error "This configuration requires Emacs 31 or later"))
+
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file :noerror)
 
@@ -377,12 +380,6 @@ Terminal frames keep the font configured in the terminal emulator."
   (corfu-popupinfo-mode 1)
   (corfu-history-mode 1))
 
-(use-package corfu-terminal
-  :if (< emacs-major-version 31)
-  :after corfu
-  :config
-  (corfu-terminal-mode 1))
-
 (use-package cape
   :init
   (add-to-list 'completion-at-point-functions #'cape-file)
@@ -497,19 +494,8 @@ Terminal frames keep the font configured in the terminal emulator."
 ;; for every buffer and made startup and file opening noticeably slow.
 (use-package treesit
   :ensure nil
-  :if (boundp 'treesit-enabled-modes)
   :init
   (setopt treesit-enabled-modes t))
-
-;; Emacs 30 lacks `treesit-enabled-modes'; keep treesit-auto as a fallback
-;; there.  It is not loaded on Emacs 31.
-(use-package treesit-auto
-  :if (not (boundp 'treesit-enabled-modes))
-  :custom
-  (treesit-auto-install 'prompt)
-  :config
-  (treesit-auto-add-to-auto-mode-alist 'all)
-  (global-treesit-auto-mode))
 
 (use-package eglot
   :ensure nil

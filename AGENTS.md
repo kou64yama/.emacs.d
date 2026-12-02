@@ -8,7 +8,7 @@ Installed packages and local state, including `elpa/`, `eln-cache/`, and `backup
 
 ## Development & Verification
 
-Emacs 29 or later is required. Start Emacs with this repository installed as its configuration directory; on first launch, `use-package` downloads missing packages from configured archives. Package versions are not pinned, so installation requires network access and results can vary over time.
+Emacs 31 or later is required. Start Emacs with this repository installed as its configuration directory; on first launch, `use-package` downloads missing packages from configured archives. Package versions are not pinned, so installation requires network access and results can vary over time.
 
 After editing, restart Emacs and check for startup errors. Exercise affected behavior interactively: for completion changes, run `M-x`, navigate candidates with `C-n` and `C-p`, and select one with `RET`. For package installation problems, run `M-x package-refresh-contents` and restart.
 

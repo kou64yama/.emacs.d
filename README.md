@@ -4,7 +4,7 @@ A personal, modern Emacs configuration featuring Catppuccin themes, lightweight 
 
 ## Requirements
 
-- Emacs 30 or later (relies on built-in `use-package`, `eglot`, `sqlite`)
+- Emacs 31 or later (relies on built-in `use-package`, `eglot`, `sqlite`)
 - Git on `exec-path` (for Magit and version-control features)
 - Optional: [SF Mono](https://developer.apple.com/fonts/) for the default and fixed-pitch faces in graphical frames
 - Optional: [Nerd Fonts](https://www.nerdfonts.com/) for icon glyphs, including `Symbols Nerd Font Mono` for terminal programs (e.g. `brew install --cask font-symbols-only-nerd-font`)
@@ -54,7 +54,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Annotations**: [Marginalia](https://github.com/minad/marginalia) displays candidate types, file sizes, and docstrings.
 - **Search & Navigation**: [Consult](https://github.com/minad/consult) provides enhanced buffer switching, line search, `ripgrep`/`find`, imenu jump, and Xref integration.
 - **Context Actions**: [Embark](https://github.com/oantolin/embark) and [Embark Consult](https://github.com/oantolin/embark) act on candidates or targets at point.
-- **In-Buffer Completion**: [Corfu](https://github.com/minad/corfu) provides lightweight popup completion with documentation popups and candidate history. [corfu-terminal](https://codeberg.org/akib/emacs-corfu-terminal) renders the popup in terminal frames via overlays.
+- **In-Buffer Completion**: [Corfu](https://github.com/minad/corfu) provides lightweight popup completion with documentation popups and candidate history.
 - **Completion Backends**: [Cape](https://github.com/minad/cape) adds file paths and dabbrev buffer words to Corfu.
 - **Completion Icons**: [nerd-icons-completion](https://github.com/rainstormstudio/nerd-icons-completion) renders Nerd Font file-type icons next to candidates in the minibuffer (Vertico + Marginalia).
 - **Key Discovery**: which-key shows hints for partial key sequences (built into Emacs).
@@ -88,7 +88,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 
 ### Development & Tools
 - **Language Servers**: Built-in [Eglot](https://www.gnu.org/software/emacs/manual/html_node/eglot/) for Language Server Protocol integration. `eglot-ensure` starts the server automatically for TypeScript, TSX, JavaScript, and Python buffers; add further hooks for other languages as needed.
-- **Tree-sitter**: Emacs 31's built-in `treesit-enabled-modes` automatically switches to Tree-sitter major modes when grammars are available, falling back to the traditional mode otherwise. On Emacs 30, [treesit-auto](https://github.com/renzmann/treesit-auto) provides the same behavior. Install missing grammars with `M-x treesit-install-language-grammar`, or answer the prompt when opening a file.
+- **Tree-sitter**: Emacs 31's built-in `treesit-enabled-modes` automatically switches to Tree-sitter major modes when grammars are available, falling back to the traditional mode otherwise. Install missing grammars with `M-x treesit-install-language-grammar`.
 - **Diagnostic Popups**: [flymake-popon](https://codeberg.org/akib/emacs-flymake-popon) shows Flymake diagnostics in a floating popup next to the offending line, similar to inline error display in Zed and VS Code.
 - **Project Tree**: [Treemacs](https://github.com/Alexander-Miller/treemacs) can be toggled with `C-x t t`. It follows the current buffer's file and project (`treemacs-follow-mode` and `treemacs-project-follow-mode`), watches for file changes (`treemacs-filewatch-mode`), displays Git status highlights (synchronized with Magit via `treemacs-magit`), renders file and directory icons using Nerd Fonts (`treemacs-nerd-icons`) without directory expansion markers, and displays icons in Dired (`treemacs-icons-dired`).
 - **AI Agents**: [agent-shell](https://github.com/xenodium/agent-shell) for interacting with ACP-compatible AI agents (`M-x agent-shell`), using mixed-pitch text. Notifications report completed responses and permission requests outside the selected window.
