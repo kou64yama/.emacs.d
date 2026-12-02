@@ -1,9 +1,5 @@
 ;;; early-init.el --- Early startup settings -*- lexical-binding: t; -*-
 
-(defun my-emacs-path (relative)
-  "Return RELATIVE expanded under `user-emacs-directory'."
-  (expand-file-name relative user-emacs-directory))
-
 ;; Work around libgccjit passing an invalid deployment target on macOS 27.
 (when (and (eq system-type 'darwin)
            (not (getenv "MACOSX_DEPLOYMENT_TARGET")))

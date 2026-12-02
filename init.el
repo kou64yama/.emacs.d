@@ -13,12 +13,12 @@
 ;;   :commands, :mode, :bind, :hook, :custom, :init, then :config.
 ;; - Prefer `:custom` for customizable variables; reserve `:init`/`:config`
 ;;   for imperative setup, hooks, and advice.
-;; - Resolve paths under `user-emacs-directory` via `my-emacs-path`.
+;; - Resolve paths under `user-emacs-directory` with `expand-file-name`.
 ;; - Defer loading where practical and avoid unnecessary eager `require` calls.
 
 ;;; Startup and package management
 
-(setq custom-file (my-emacs-path "custom.el"))
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file :noerror)
 
 (require 'package)
@@ -146,7 +146,7 @@ _PUSH is ignored."
   :ensure nil
   :load-path "lisp"
   :custom
-  (my-frame-size-file (my-emacs-path "frame-size.el"))
+  (my-frame-size-file (expand-file-name "frame-size.el" user-emacs-directory))
   :init
   (setq frame-resize-pixelwise t)
   :config
@@ -163,7 +163,7 @@ _PUSH is ignored."
   :hook ((prog-mode text-mode) . my-enable-line-numbers)
   :custom
   ;; Keep backup files together under the configuration directory.
-  (backup-directory-alist `(("." . ,(my-emacs-path "backups/"))))
+  (backup-directory-alist `(("." . ,(expand-file-name "backups/" user-emacs-directory))))
   (version-control t)
   (delete-old-versions t)
   (kept-old-versions 2)
@@ -172,7 +172,7 @@ _PUSH is ignored."
   (auto-revert-verbose nil)
   :init
   ;; Keep lock files outside the directories being edited.
-  (let ((lock-directory (my-emacs-path "locks/")))
+  (let ((lock-directory (expand-file-name "locks/" user-emacs-directory)))
     (make-directory lock-directory t)
     (setq lock-file-name-transforms `((".*" ,lock-directory t))))
   (when (fboundp 'menu-bar-mode) (menu-bar-mode -1))
@@ -585,7 +585,8 @@ Terminal frames keep the font configured in the terminal emulator."
   :preface
   (defun my-agent-shell-dot-subdir (subdir)
     "Return path to agent-shell SUBDIR under `user-emacs-directory'."
-    (my-emacs-path (file-name-concat ".agent-shell" subdir)))
+    (expand-file-name (file-name-concat ".agent-shell" subdir)
+                      user-emacs-directory))
   (defun my-agent-shell-subscribe-notifications ()
     "Notify about completed turns and permission requests in inactive shells."
     (let ((shell-buffer (current-buffer)))
@@ -616,7 +617,7 @@ Terminal frames keep the font configured in the terminal emulator."
 (use-package markdown-mode
   :preface
   (defvar my-markdown-preview-directory
-    (my-emacs-path "markdown-preview")
+    (expand-file-name "markdown-preview" user-emacs-directory)
     "Directory where Markdown HTML previews are written.")
 
   (defun my-markdown-export-file-name (original &optional extension)
