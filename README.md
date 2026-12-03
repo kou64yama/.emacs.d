@@ -71,7 +71,6 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 ### Org
 - **Capture & Agenda**: Built-in Org with `C-c c` for capture (task/note into `~/org/inbox.org`) and `C-c a` for the agenda. All `.org` files under `~/org` are used automatically.
 - **Modern Styling**: [org-modern](https://github.com/minad/org-modern) renders bullets, tags, TODO keywords, and folded headings with cleaner glyphs, including in the agenda.
-- **Heading Numbers**: `org-num-mode` displays hierarchical heading numbers; Org's heading stars are hidden in the editing view.
 - **Markup Reveal**: [org-appear](https://github.com/awth13/org-appear) shows emphasis markers only while the cursor is on the text, so documents stay visually clean.
 - **AI in Org**: [org-ai](https://github.com/rksm/org-ai) enables AI conversations inside Org files.
 - **Linked Notes**: [org-roam](https://www.orgroam.com/) stores linked notes in `~/org-roam/`. Use `C-c n f` to find or create a note, `C-c n i` to insert a link, `C-c n l` to toggle backlinks, `C-c n g` to display a graph, `C-c n c` to capture a note, and `C-c n j` to capture today's daily note. Graph display requires Graphviz. Back up the notes separately; the database is a rebuildable cache.
