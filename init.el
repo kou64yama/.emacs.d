@@ -706,9 +706,7 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   (org-agenda-files '("~/org"))
   (org-capture-templates
    '(("t" "Task" entry (file+headline "inbox.org" "Tasks")
-      "* TODO %?\n%a")
-     ("n" "Note" entry (file+headline "inbox.org" "Notes")
-      "* %?\n%U\n%a")))
+      "* TODO %?\n%a")))
   ;; Display
   (org-startup-folded 'content)
   (org-hide-emphasis-markers t)

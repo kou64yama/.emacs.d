@@ -69,7 +69,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 - **Clipboard**: Seamless OS clipboard integration (including macOS terminal frames via `pbcopy`/`pbpaste`).
 
 ### Org
-- **Capture & Agenda**: Built-in Org with `C-c c` for capture (task/note into `~/org/inbox.org`) and `C-c a` for the agenda. All `.org` files under `~/org` are used automatically.
+- **Capture & Agenda**: Built-in Org with `C-c c` for capturing tasks into `~/org/inbox.org` and `C-c a` for the agenda. All `.org` files under `~/org` are used automatically.
 - **Modern Styling**: [org-modern](https://github.com/minad/org-modern) renders bullets, tags, TODO keywords, and folded headings with cleaner glyphs, including in the agenda.
 - **Markup Reveal**: [org-appear](https://github.com/awth13/org-appear) shows emphasis markers only while the cursor is on the text, so documents stay visually clean.
 - **AI in Org**: [org-ai](https://github.com/rksm/org-ai) enables AI conversations inside Org files.
@@ -125,7 +125,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 | | `C->` / `C-<` | `mc/mark-next-like-this` / `previous` |
 | | `C-c C-<` | `mc/mark-all-like-this` |
 | **Org** | `C-c a` | `org-agenda` (agenda for `~/org`) |
-| | `C-c c t` / `C-c c n` | `org-capture` (task / note) |
+| | `C-c c t` | `org-capture` (task) |
 | | `C-c c C` | Finish capture |
 | | `C-c l` | `org-store-link` (link to current location) |
 | | `C-c C-e` | Export dispatcher (in Org buffer) |
@@ -148,7 +148,7 @@ If package installation fails, run `M-x package-refresh-contents` and restart Em
 Install and authenticate an agent separately (see [agent-shell installation](https://github.com/xenodium/agent-shell#agent-installation)). For Codex, ensure `codex-acp` is on `exec-path`. Run `M-x agent-shell`, select an installed agent, and interact (`RET` for newline, `C-c C-c` to submit, `C-c C-k` to interrupt). Transcripts, screenshots, and worktrees are kept under `~/.emacs.d/.agent-shell/` instead of each project directory.
 
 ### Org Files
-Org data lives outside this repository in `~/org/`. The directory is scanned automatically for agenda files, and the first capture creates `~/org/inbox.org` with `Tasks` and `Notes` sections. Back up `~/org` separately if needed.
+Org data lives outside this repository in `~/org/`. The directory is scanned automatically for agenda files, and the first task capture creates a `Tasks` section in `~/org/inbox.org`. Back up `~/org` separately if needed.
 
 ### Org Babel Examples
 Paste a block into an Org file and press `C-c C-c` inside it. The output is inserted below the block. These examples declare their dependencies inline; the first run may download them.
