@@ -9,6 +9,7 @@ A personal, modern Emacs configuration featuring Catppuccin themes, lightweight 
 - Optional: [SF Mono](https://developer.apple.com/fonts/) for the default and fixed-pitch faces in graphical frames
 - Optional: [Nerd Fonts](https://www.nerdfonts.com/) for icon glyphs, including `Symbols Nerd Font Mono` for terminal programs (e.g. `brew install --cask font-symbols-only-nerd-font`)
 - Internet connection on first launch to download packages (unpinned versions from MELPA / ELPA)
+- Optional: Homebrew's `ca-certificates` formula (`brew install ca-certificates`) supplies the CA bundle for Emacs GnuTLS connections.
 - [age](https://github.com/FiloSottile/age) 1.0 or later on `exec-path` for encrypted authentication (for example, `brew install age` on macOS). The `age` Emacs package is installed from MELPA.
 - Optional: [ripgrep](https://github.com/BurntSushi/ripgrep) on `exec-path` for `consult-ripgrep`, and [Pandoc](https://pandoc.org/) for Markdown export and preview.
 
@@ -32,6 +33,8 @@ A personal, modern Emacs configuration featuring Catppuccin themes, lightweight 
 To migrate existing authentication, open `~/.authinfo.gpg` in Emacs, copy its contents into `~/.authinfo.age`, and save. This preserves Forge entries. Disable auto-save and backups for the plaintext buffer while copying. Keep the original until the new file and Forge access have been verified. If migrating from an earlier version of this configuration, move `~/.emacs.d/authinfo.age` to `~/.authinfo.age` instead. The configured `auth-sources` uses only the age file; other auth sources must be migrated too.
 
 If package installation fails, run `M-x package-refresh-contents` and restart Emacs.
+
+Emacs adds Homebrew's CA bundle to the existing GnuTLS trust stores when `brew` and its readable `etc/ca-certificates/cert.pem` are available. It looks for `brew` on `exec-path` and in the standard macOS Apple Silicon and Intel Homebrew locations. If either is unavailable, Emacs retains its existing trust stores.
 
 > [!NOTE]
 > On macOS 27, early startup sets `MACOSX_DEPLOYMENT_TARGET` to `27.0` if unset to work around a native-compilation issue in affected libgccjit builds. An existing value is respected and inherited by subprocesses.
@@ -212,6 +215,7 @@ Install the language server for your language and ensure its executable is avail
 
 - `early-init.el`: Early startup settings, including the macOS native-compilation workaround and restoration of the saved graphical frame size.
 - `init.el`: Package, display, and backup settings.
+- `lisp/homebrew.el`: Homebrew executable and prefix detection.
 - `lisp/my-os-appearance.el`: Local package for detecting OS appearance changes and calling registered functions.
 - `custom.el`: Settings managed by Emacs Customize (auto-loaded).
 - `LICENSE`: MIT License.

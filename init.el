@@ -23,6 +23,15 @@
 
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file :noerror)
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+
+;; Configure TLS before package initialization can download anything.
+(require 'homebrew)
+(when-let* ((prefix (homebrew-prefix))
+            (certificate (expand-file-name "etc/ca-certificates/cert.pem" prefix))
+            ((file-readable-p certificate)))
+  (require 'gnutls)
+  (add-to-list 'gnutls-trustfiles certificate))
 
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
@@ -147,7 +156,6 @@ _PUSH is ignored."
 
 (use-package my-frame-size
   :ensure nil
-  :load-path "lisp"
   :custom
   (my-frame-size-file (expand-file-name "frame-size.el" user-emacs-directory))
   :init
@@ -261,7 +269,6 @@ Terminal frames keep the font configured in the terminal emulator."
 
 (use-package my-os-appearance
   :ensure nil
-  :load-path "lisp"
   :demand t
   :custom
   (my-os-appearance-fallback 'dark)
