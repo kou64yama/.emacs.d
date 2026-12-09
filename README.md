@@ -142,13 +142,19 @@ Emacs adds Homebrew's CA bundle to the existing GnuTLS trust stores when `brew` 
 | | `C-x t t` | Toggle the Treemacs project tree |
 | | `C-x m` | Open a Ghostel terminal |
 | | `C-x p m` / `C-x p M` | Open or list Ghostel terminals in the current project |
+| | `C-x p a` | Open an AI agent shell in the current project |
 | | `M-&` | Run an asynchronous shell command in a Ghostel terminal |
-| | `M-x agent-shell` | Open ACP AI agent shell |
+| | `C-c s a` / `C-c s b` | Start an AI agent shell / switch between shells |
+| | `C-c s f` / `C-c s d` | Add a file or selection / context at point to an agent prompt |
 
 ## Additional Setup
 
 ### AI Agents (`agent-shell`)
-Install and authenticate an agent separately (see [agent-shell installation](https://github.com/xenodium/agent-shell#agent-installation)). For Codex, ensure `codex-acp` is on `exec-path`. Run `M-x agent-shell`, select an installed agent, and interact (`RET` for newline, `C-c C-c` to submit, `C-c C-k` to interrupt). Transcripts, screenshots, and worktrees are kept under `~/.emacs.d/.agent-shell/` instead of each project directory.
+Install and authenticate an agent separately (see [agent-shell installation](https://github.com/xenodium/agent-shell#agent-installation)). For Codex, ensure `codex-acp` is on `exec-path`. Press `C-c s a` to select and start an agent, and `C-c s b` to switch between existing shells. In a file buffer, `C-c s f` adds the current file or active region to the prompt; `C-c s d` adds context at point. These commands target the relevant shell for the current project. In the shell, use `RET` for newline, `C-c C-c` to submit, and `C-c C-k` to interrupt. Transcripts, screenshots, and worktrees are kept under `.agent-shell/` in `user-emacs-directory` instead of each project directory.
+
+When resuming a session, agent-shell displays the full conversation history if the agent supports ACP `session/load`. Otherwise it falls back to resuming without replaying the history. Loading a long history can take time.
+
+To open agent-shell for another project, press `C-x p p`, select the project, and choose `a` (Agent shell) from the project action menu.
 
 ### Org Files
 Org data lives outside this repository in `~/org/`. The directory is scanned automatically for agenda files, and the first task capture creates a `Tasks` section in `~/org/inbox.org`. Back up `~/org` separately if needed.

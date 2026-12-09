@@ -594,15 +594,26 @@ Terminal frames keep the font configured in the terminal emulator."
                                          (window-buffer (selected-window))))))
                      (alert (format "%s in %s" description (buffer-name shell-buffer))
                             :title "Agent Shell"))))))
-  :commands (agent-shell)
-  :bind (:map agent-shell-mode-map
+  :commands (agent-shell agent-shell-switch-buffer
+              agent-shell-send-file agent-shell-send-dwim)
+  :bind (("C-c s a" . agent-shell)
+         ("C-c s b" . agent-shell-switch-buffer)
+         ("C-c s f" . agent-shell-send-file)
+         ("C-c s d" . agent-shell-send-dwim)
+         :map project-prefix-map
+              ("a" . agent-shell)
+         :map agent-shell-mode-map
               ("RET" . newline)
               ("C-c C-c" . agent-shell-submit)
               ("C-c C-k" . agent-shell-interrupt))
   :hook ((agent-shell-mode . mixed-pitch-mode)
          (agent-shell-mode . my-agent-shell-subscribe-notifications))
   :custom
-  (agent-shell-dot-subdir-function #'my-agent-shell-dot-subdir))
+  (agent-shell-session-restore-verbosity 'full)
+  (agent-shell-dot-subdir-function #'my-agent-shell-dot-subdir)
+  :init
+  (with-eval-after-load 'project
+    (add-to-list 'project-switch-commands '(agent-shell "Agent shell") t)))
 
 ;; Keep generated HTML previews out of the directories holding Markdown files.
 ;; Mirror the source path beneath this directory so same-named files in
