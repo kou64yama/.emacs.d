@@ -609,6 +609,7 @@ Terminal frames keep the font configured in the terminal emulator."
   :hook ((agent-shell-mode . mixed-pitch-mode)
          (agent-shell-mode . my-agent-shell-subscribe-notifications))
   :custom
+  (agent-shell-preferred-agent-config 'codex)
   (agent-shell-session-restore-verbosity 'full)
   (agent-shell-dot-subdir-function #'my-agent-shell-dot-subdir)
   :init
