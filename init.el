@@ -731,6 +731,40 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
                                         my-org-babel-trusted-projects nil t)))
     (setq my-org-babel-trusted-projects (delete root my-org-babel-trusted-projects))
     (savehist-save))
+  (defvar my-org-babel-inserting-result nil
+    "Non-nil while Org Babel inserts an evaluation result.")
+  (defun my-org-babel-inserting-result (original &rest args)
+    "Call ORIGINAL with ARGS while marking result insertion."
+    (let ((my-org-babel-inserting-result t))
+      (apply original args)))
+  (defun my-org-babel-indent-example (original beg end &optional switches inline)
+    "Indent the body when ORIGINAL wraps BEG to END as an example block.
+SWITCHES and INLINE are passed through to ORIGINAL."
+    (if (and my-org-babel-inserting-result (not inline)
+             (>= (count-lines beg end) org-babel-min-lines-for-block-output))
+        (let ((end-marker (copy-marker end t)))
+          (unwind-protect
+              (progn
+                (indent-rigidly beg end-marker 2)
+                (funcall original beg end-marker switches inline))
+            (set-marker end-marker nil)))
+      (funcall original beg end switches inline)))
+  (defun my-org-babel-indent-result-block (args)
+    "Indent the contents of Babel example and source result blocks in ARGS."
+    (let* ((result (nth 0 args))
+           (params (nth 1 args))
+           (info (nth 2 args))
+           (wrap (cdr (assq :wrap (nth 2 info))))
+           (wrap-type (and wrap (car (split-string wrap)))))
+      (when (and (stringp result)
+                 (not (member "silent" params))
+                 (not (org-element-type-p (org-element-context)
+                                          '(inline-src-block inline-babel-call)))
+                 (if wrap
+                     (member (downcase (or wrap-type "")) '("example" "src"))
+                   (or (member "code" params) (member "org" params))))
+        (setcar args (replace-regexp-in-string "^\\(.+\\)" "  \\1" result)))
+      args))
   :bind (("C-c a" . org-agenda)
          ("C-c c" . org-capture)
          ("C-c l" . org-store-link))
@@ -755,6 +789,12 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   (org-log-done 'time)
   (org-log-into-drawer t)
   :config
+  (advice-add 'org-babel-insert-result :filter-args
+              #'my-org-babel-indent-result-block)
+  (advice-add 'org-babel-insert-result :around
+              #'my-org-babel-inserting-result)
+  (advice-add 'org-babel-examplify-region :around
+              #'my-org-babel-indent-example)
   (org-babel-do-load-languages 'org-babel-load-languages
                                '((emacs-lisp . t)
                                  (js . t)
