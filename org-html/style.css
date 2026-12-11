@@ -8,6 +8,12 @@
   --border: #d8dfe4;
   --code-bg: #eef2f4;
   --shadow: 0 1px 3px rgb(30 45 55 / 7%);
+  --syntax-keyword: #743f8b;
+  --syntax-string: #286843;
+  --syntax-comment: #566876;
+  --syntax-name: #174f82;
+  --syntax-variable: #80501c;
+  --syntax-constant: #86464c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,6 +26,12 @@
     --border: #39434d;
     --code-bg: #192027;
     --shadow: none;
+    --syntax-keyword: #d2a9ed;
+    --syntax-string: #a9d7ad;
+    --syntax-comment: #a2b3c0;
+    --syntax-name: #9ccdf5;
+    --syntax-variable: #edc08a;
+    --syntax-constant: #efaeb3;
   }
 }
 
@@ -84,6 +96,12 @@ pre {
 .org-src-container { position: relative; }
 .org-src-container pre { padding-top: 2.7rem; }
 .org-src-container pre:before { color: var(--muted); }
+pre.src .org-keyword, pre.src .org-preprocessor, pre.src .org-builtin { color: var(--syntax-keyword); }
+pre.src .org-string, pre.src .org-doc { color: var(--syntax-string); }
+pre.src .org-comment, pre.src .org-comment-delimiter { color: var(--syntax-comment); font-style: italic; }
+pre.src .org-function-name, pre.src .org-function-call, pre.src .org-type { color: var(--syntax-name); }
+pre.src .org-variable-name, pre.src .org-variable-use, pre.src .org-property-name, pre.src .org-property-use { color: var(--syntax-variable); }
+pre.src .org-constant, pre.src .org-number, pre.src .org-escape, pre.src .org-warning { color: var(--syntax-constant); }
 .org-copy-button {
   position: absolute; top: .55rem; right: .55rem; z-index: 1;
   padding: .25rem .65rem; border: 1px solid var(--border); border-radius: .35rem;
@@ -119,7 +137,7 @@ th { background: var(--code-bg); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
-  :root { color-scheme: light; --background: #fff; --surface: #fff; --text: #111; --muted: #444; --accent: #174669; --border: #aaa; --code-bg: #f2f2f2; }
+  :root { color-scheme: light; --background: #fff; --surface: #fff; --text: #111; --muted: #444; --accent: #174669; --border: #aaa; --code-bg: #f2f2f2; --syntax-keyword: #743f8b; --syntax-string: #286843; --syntax-comment: #566876; --syntax-name: #174f82; --syntax-variable: #80501c; --syntax-constant: #86464c; }
   #content, #preamble, #postamble { width: 100%; }
   #content { padding: 0; }
   .org-copy-button { display: none; }

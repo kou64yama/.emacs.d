@@ -826,10 +826,14 @@ SWITCHES and INLINE are passed through to ORIGINAL."
   :config
   (add-hook 'org-export-filter-options-functions #'my-org-html-export-assets))
 
+(use-package htmlize
+  :defer t)
+
 (use-package ox-html
   :ensure nil
   :custom
   (org-html-checkbox-type 'my-icon)
+  (org-html-htmlize-output-type 'css)
   :config
   (add-to-list 'org-html-checkbox-types
                '(my-icon
