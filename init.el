@@ -580,6 +580,17 @@ Terminal frames keep the font configured in the terminal emulator."
     "Return path to agent-shell SUBDIR under `user-emacs-directory'."
     (expand-file-name (file-name-concat ".agent-shell" subdir)
                       user-emacs-directory))
+  (defun my-agent-shell-fix-busy-marker (marker)
+    "Apply fixed pitch to the busy frame in chat MARKER."
+    (when-let* ((frame (agent-shell-chat--busy-frame)))
+      (add-face-text-property 0 (length frame) 'fixed-pitch nil marker))
+    marker)
+  (defun my-agent-shell-fix-busy-prompt (&rest _)
+    "Apply fixed pitch to the busy frame before the shell prompt."
+    (when-let* ((overlay agent-shell--busy-prompt-overlay)
+                (frame (overlay-get overlay 'before-string)))
+      (add-face-text-property 0 (length frame) 'fixed-pitch nil frame)
+      (overlay-put overlay 'before-string frame)))
   (defun my-agent-shell-subscribe-notifications ()
     "Notify about completed turns and permission requests in inactive shells."
     (let ((shell-buffer (current-buffer)))
@@ -612,6 +623,12 @@ Terminal frames keep the font configured in the terminal emulator."
   (agent-shell-preferred-agent-config 'codex)
   (agent-shell-session-restore-verbosity 'full)
   (agent-shell-dot-subdir-function #'my-agent-shell-dot-subdir)
+  :config
+  ;; The prompt marker can itself be an overlay display string.
+  (advice-add 'agent-shell-chat--live-marker :filter-return
+              #'my-agent-shell-fix-busy-marker)
+  (advice-add 'agent-shell--animate-busy-prompt :after
+              #'my-agent-shell-fix-busy-prompt)
   :init
   (with-eval-after-load 'project
     (add-to-list 'project-switch-commands '(agent-shell "Agent shell") t)))
