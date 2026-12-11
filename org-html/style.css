@@ -97,6 +97,19 @@ th { background: var(--code-bg); }
 #table-of-contents { margin-block: 2.5rem; padding: 1.3rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; box-shadow: var(--shadow); }
 #table-of-contents h2 { margin: 0 0 .5rem; padding: 0; border: 0; font-size: 1.1rem; }
 #table-of-contents ul { margin-block: .2rem; padding-left: 1.3rem; }
+#table-of-contents a[aria-current="location"] { color: var(--accent); font-weight: 700; text-decoration-thickness: .15em; }
+@media screen and (min-width: 76rem) {
+  body:has(#table-of-contents) #content {
+    width: min(52rem, 100% - 22rem);
+    margin-left: max(1.25rem, (100% - 72rem) / 2);
+    margin-right: 0;
+  }
+  #table-of-contents {
+    position: fixed; top: 2rem; right: max(1.25rem, (100% - 72rem) / 2);
+    width: 17rem; max-height: calc(100vh - 4rem); overflow-y: auto;
+    margin: 0; font-size: .9rem;
+  }
+}
 .tag, .timestamp, .timestamp-kwd { color: var(--muted); font-size: .85em; }
 .footdef { font-size: .9em; }
 @media (max-width: 36rem) {
