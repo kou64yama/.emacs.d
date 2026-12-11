@@ -117,13 +117,13 @@ th { background: var(--code-bg); }
 #table-of-contents ul { margin-block: .2rem; padding-left: 1.3rem; }
 #table-of-contents a[aria-current="location"] { color: var(--accent); font-weight: 700; text-decoration-thickness: .15em; }
 @media screen and (min-width: 76rem) {
-  body:has(#table-of-contents) #content {
-    width: min(52rem, 100% - 22rem);
-    margin-left: max(1.25rem, (100% - 72rem) / 2);
+  body:has(#content #table-of-contents) :is(#content, #preamble, #postamble) {
+    width: min(52rem, calc(100% - 22rem));
+    margin-left: max(1.25rem, calc((100% - 72rem) / 2));
     margin-right: 0;
   }
-  #table-of-contents {
-    position: fixed; top: 2rem; right: max(1.25rem, (100% - 72rem) / 2);
+  #content #table-of-contents {
+    position: fixed; top: 2rem; right: max(1.25rem, calc((100% - 72rem) / 2));
     width: 17rem; max-height: calc(100vh - 4rem); overflow-y: auto;
     margin: 0; font-size: .9rem;
   }
