@@ -755,9 +755,6 @@ overwrite each other.  EXTENSION is passed through to ORIGINAL."
   :custom
   (org-babel-python-command-nonsession "uv run -"))
 
-(use-package org-ai
-  :hook (org-mode . org-ai-mode))
-
 (use-package org-roam
   :bind (("C-c n f" . org-roam-node-find)
          ("C-c n i" . org-roam-node-insert)
