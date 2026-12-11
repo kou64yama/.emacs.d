@@ -49,6 +49,23 @@ h3 { margin-top: 2.2rem; font-size: 1.25rem; }
 h4, h5, h6 { margin-top: 1.75rem; }
 p, ul, ol, dl, table, blockquote, pre, figure { margin-block: 1.2rem; }
 li + li { margin-top: .25rem; }
+ul > li.on, ul > li.off, ul > li.trans { list-style: none; }
+.org-checkbox {
+  display: inline-block; position: relative; width: 1em; height: 1em;
+  margin: 0 .25em 0 -1.45em; border: .1em solid var(--muted);
+  border-radius: .2em; vertical-align: -.1em; color: var(--surface);
+}
+ol > li > .org-checkbox, dt > .org-checkbox { margin-left: 0; }
+.org-checkbox--on, .org-checkbox--trans { background: var(--accent); border-color: var(--accent); }
+.org-checkbox--on::after {
+  content: ""; position: absolute; left: .23em; top: .07em;
+  width: .27em; height: .52em; border: solid currentColor;
+  border-width: 0 .12em .12em 0; transform: rotate(45deg);
+}
+.org-checkbox--trans::after {
+  content: ""; position: absolute; left: .16em; right: .16em; top: .37em;
+  border-top: .12em solid currentColor;
+}
 a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .15em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -93,6 +110,7 @@ th { background: var(--code-bg); }
   #content, #preamble, #postamble { width: 100%; }
   #content { padding: 0; }
   .org-copy-button { display: none; }
+  .org-checkbox--on, .org-checkbox--trans { background: transparent; border-color: #111; color: #111; }
   pre, blockquote, table, figure { break-inside: avoid; }
   a { overflow-wrap: anywhere; }
 }

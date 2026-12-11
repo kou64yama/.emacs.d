@@ -826,6 +826,17 @@ SWITCHES and INLINE are passed through to ORIGINAL."
   :config
   (add-hook 'org-export-filter-options-functions #'my-org-html-export-assets))
 
+(use-package ox-html
+  :ensure nil
+  :custom
+  (org-html-checkbox-type 'my-icon)
+  :config
+  (add-to-list 'org-html-checkbox-types
+               '(my-icon
+                 (on . "<span class=\"org-checkbox org-checkbox--on\" role=\"img\" aria-label=\"Checked\"></span>")
+                 (off . "<span class=\"org-checkbox org-checkbox--off\" role=\"img\" aria-label=\"Unchecked\"></span>")
+                 (trans . "<span class=\"org-checkbox org-checkbox--trans\" role=\"img\" aria-label=\"Partially checked\"></span>"))))
+
 (use-package ob-js
   :ensure nil
   :custom
