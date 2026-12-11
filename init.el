@@ -802,6 +802,30 @@ SWITCHES and INLINE are passed through to ORIGINAL."
                                  (ruby . t)
                                  (shell . t))))
 
+(use-package ox
+  :ensure nil
+  :preface
+  (defun my-org-html-export-assets (options backend)
+    "Embed local HTML assets into export OPTIONS for BACKEND."
+    (when (org-export-derived-backend-p backend 'html)
+      (let ((assets
+             (mapcar (lambda (name)
+                       (with-temp-buffer
+                         (insert-file-contents
+                          (expand-file-name (concat "org-html/" name)
+                                            user-emacs-directory))
+                         (buffer-string)))
+                     '("style.css" "script.js"))))
+        (setq options (plist-put options :html-head-include-default-style nil))
+        (setq options
+              (plist-put options :html-head-extra
+                         (concat "<style>\n" (car assets) "\n</style>\n"
+                                 "<script>\n" (cadr assets) "\n</script>\n"
+                                 (or (plist-get options :html-head-extra) ""))))))
+    options)
+  :config
+  (add-hook 'org-export-filter-options-functions #'my-org-html-export-assets))
+
 (use-package ob-js
   :ensure nil
   :custom

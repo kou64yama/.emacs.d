@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  --background: #f8f7f4;
+  --surface: #ffffff;
+  --text: #242c35;
+  --muted: #586574;
+  --accent: #285f87;
+  --border: #d8dfe4;
+  --code-bg: #eef2f4;
+  --shadow: 0 1px 3px rgb(30 45 55 / 7%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171b20;
+    --surface: #20262d;
+    --text: #e4e9ed;
+    --muted: #aebac4;
+    --accent: #8ec6eb;
+    --border: #39434d;
+    --code-bg: #192027;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+#content, #preamble, #postamble {
+  width: min(100% - 2.5rem, 52rem);
+  margin-inline: auto;
+}
+#content { padding-block: 3.5rem 4rem; }
+#preamble { padding-top: 1.5rem; }
+#postamble { padding-bottom: 2rem; color: var(--muted); font-size: .875rem; }
+.title { margin: 0 0 2rem; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.035em; line-height: 1.25; }
+.subtitle { color: var(--muted); font-size: .55em; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.4; scroll-margin-top: 1rem; }
+h2 { margin-top: 3rem; padding-bottom: .45rem; border-bottom: 1px solid var(--border); font-size: 1.6rem; }
+h3 { margin-top: 2.2rem; font-size: 1.25rem; }
+h4, h5, h6 { margin-top: 1.75rem; }
+p, ul, ol, dl, table, blockquote, pre, figure { margin-block: 1.2rem; }
+li + li { margin-top: .25rem; }
+a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+img, svg, video { max-width: 100%; height: auto; }
+figure { margin-inline: 0; }
+figcaption, .figure-number, .table-number { color: var(--muted); font-size: .9em; }
+blockquote { margin-inline: 0; padding: .15rem 1.2rem; border-left: .25rem solid var(--accent); color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--border); margin-block: 2rem; }
+code, kbd, samp, pre { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .9em; }
+:not(pre) > code, :not(pre) > kbd, :not(pre) > samp { padding: .1em .3em; border-radius: .25em; background: var(--code-bg); }
+pre {
+  max-width: 100%; overflow: auto; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border); border-radius: .55rem;
+  background: var(--code-bg); line-height: 1.55; tab-size: 2;
+}
+.org-src-container { position: relative; }
+.org-src-container pre { padding-top: 2.7rem; }
+.org-src-container pre:before { color: var(--muted); }
+.org-copy-button {
+  position: absolute; top: .55rem; right: .55rem; z-index: 1;
+  padding: .25rem .65rem; border: 1px solid var(--border); border-radius: .35rem;
+  background: var(--surface); color: var(--text); font: inherit; font-size: .8rem; cursor: pointer;
+}
+.org-copy-button:hover { border-color: var(--accent); }
+.org-copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .55rem .8rem; border: 1px solid var(--border); text-align: left; }
+th { background: var(--code-bg); }
+#table-of-contents { margin-block: 2.5rem; padding: 1.3rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; box-shadow: var(--shadow); }
+#table-of-contents h2 { margin: 0 0 .5rem; padding: 0; border: 0; font-size: 1.1rem; }
+#table-of-contents ul { margin-block: .2rem; padding-left: 1.3rem; }
+.tag, .timestamp, .timestamp-kwd { color: var(--muted); font-size: .85em; }
+.footdef { font-size: .9em; }
+@media (max-width: 36rem) {
+  #content, #preamble, #postamble { width: min(100% - 2rem, 52rem); }
+  #content { padding-block: 2rem 3rem; }
+  h2 { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { color-scheme: light; --background: #fff; --surface: #fff; --text: #111; --muted: #444; --accent: #174669; --border: #aaa; --code-bg: #f2f2f2; }
+  #content, #preamble, #postamble { width: 100%; }
+  #content { padding: 0; }
+  .org-copy-button { display: none; }
+  pre, blockquote, table, figure { break-inside: avoid; }
+  a { overflow-wrap: anywhere; }
+}
